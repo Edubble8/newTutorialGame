@@ -2,12 +2,32 @@ using UnityEngine;
 
 public class CameraViewport : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    float targetAspect = 16.0f / 9.0f;
+    private int previousWidth;
+    private int previousHeight;
     void Start()
     {
-        float targetAspect = 16.0f / 9.0f;
-        float windowAspect = (float)Screen.width / (float)Screen.height;
+        UpdateAspectRatio();
+    }
+
+    void Update() 
+    {
+        if (Screen.width != previousWidth || Screen.height != previousHeight)
+        {
+            UpdateAspectRatio();
+        }
+    }
+
+    void UpdateAspectRatio()
+    {
+        previousWidth = Screen.width;
+        previousHeight = Screen.height;
+        
+        float windowAspect = 
+            (float)Screen.width / (float)Screen.height;
+        
         float scaleHeight = windowAspect / targetAspect;
+        
         Camera camera = GetComponent<Camera>();
 
         if (scaleHeight < 1.0f)
